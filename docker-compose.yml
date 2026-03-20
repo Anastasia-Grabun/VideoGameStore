@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:13-alpine
+    container_name: videogame-db
+    environment:
+      POSTGRES_DB: VideoGameStore
+      POSTGRES_USER: game_user
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: videogame-app
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/VideoGameStore
+      SPRING_DATASOURCE_USERNAME: game_user
+      SPRING_DATASOURCE_PASSWORD: 1234
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:
