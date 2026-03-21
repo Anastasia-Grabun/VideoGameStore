@@ -18,7 +18,7 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 app:
   jwt:
-    secret: "nastyasuperlongkeynastyasuperlongkeynastyasuperlongkey"
+    secret: "4778a8f52ac822cf88054ef66eb94aed9056d3ee530e6d110a719c44114c3a3d"
     expiration-ms: 86400000
 
 server:
