@@ -2,20 +2,26 @@ package com.example.videogamestore.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 @Data
 public class RegisterRequest {
 
-    @NotBlank
-    @Size(min = 5, max = 15)
+    @NotBlank(message = "Username is required")
+    @Size(min = 5, max = 20, message = "Username must be between 5 and 20 characters")
     private String username;
 
-    @Email
+    @NotBlank(message = "Email is required")
+    @Email(message = "Email must be valid")
     private String email;
 
-    @NotBlank
-    @Size(min = 5, max = 15)
+    @NotBlank(message = "Password is required")
+    @Size(min = 5, max = 20, message = "Password must be between 5 and 20 characters")
     private String password;
+
+    @NotBlank(message = "Role is required")
+    @Pattern(regexp = "USER|DEVELOPER", message = "Role must be USER or DEVELOPER")
+    private String role;
 }
